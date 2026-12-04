@@ -9,5 +9,5 @@ date: 2021-09-01
 location: "Amherst, United States"
 ---
 
-[Course materials]({{ '/cics580.html' | relative_url }}) include the syllabus, lecture slides and recordings, demo recordings, and assignments.
+[Course materials]({{ '/cics580.html' | relative_url }}) include the syllabus, lecture slides and recordings, demo recordings and downloads, and assignments.
 
