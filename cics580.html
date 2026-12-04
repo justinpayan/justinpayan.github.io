@@ -1,25 +1,398 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>CICS 580</title>
-    <style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Syllabus, recordings, slides, and assignments for CICS 580 at UMass Amherst.">
+  <title>CICS 580 | Introduction to Numerical Computing with Python</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15243b;
+      --muted: #4a596d;
+      --accent: #175c9c;
+      --line: #ccd7e4;
+      --paper: #fff;
+      --surface: #f4f7fb;
+      --hero: #112744;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover { text-decoration-thickness: 0.15em; }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(72rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .hero {
+      background: var(--hero);
+      color: var(--paper);
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .hero a { color: #d8eaff; }
+
+    .course-meta {
+      margin: 1.5rem 0 0.6rem;
+      color: #c5daf3;
+      font-weight: 650;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.18;
+    }
+
     h1 {
-      font-family: helvetica;
-      font-size: 300%;
+      max-width: 21ch;
+      font-size: clamp(2rem, 5vw, 3.65rem);
+      letter-spacing: -0.035em;
     }
-    p {
-      font-family: helvetica;
-      font-size: 160%;
+
+    .summary {
+      max-width: 66ch;
+      margin: 1.15rem 0 0;
+      color: #edf4ff;
+      font-size: 1.0625rem;
     }
-    </style>
+
+    .hero nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      margin-top: 1.5rem;
+      font-weight: 650;
+    }
+
+    .hero .syllabus {
+      padding: 0.32rem 0.8rem;
+      border-radius: 0.35rem;
+      background: var(--paper);
+      color: var(--hero);
+    }
+
+    .hero nav a { align-self: center; }
+
+    main { padding-block: 2.5rem 4rem; }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.25rem;
+    }
+
+    h4 { font-size: 1.125rem; }
+
+    .unit + .unit, #assignments { margin-top: 2.5rem; }
+
+    .sessions, .assignments {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .session, .assignments li {
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: var(--paper);
+    }
+
+    .session-resource { margin-top: 0.85rem; }
+
+    .session-resource + .session-resource {
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .session > a {
+      display: inline-block;
+      margin-top: 0.75rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1rem;
+    }
+
+    main a { font-weight: 650; }
+
+    main p {
+      margin: 0.24rem 0 0;
+      color: var(--muted);
+    }
+
+    .assignments {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 42rem) {
+      .sessions, .assignments { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
-    <h1>
-    CICS 580
-    <h1>
-    <p>This course is an introduction to computer programming for numerical computing. The course is based on the computer programming language Python and is suitable for students with no programming or numerical computing background who are interested in taking courses in machine learning, natural language processing, or data science. The course will cover fundamental programming, numerical computing, and numerical linear algebra topics, along with the Python libraries that implement the corresponding data structures and algorithms. The course will include hands-on programming assignments and a project. No prior programming experience is required. Familiarity with undergraduate-level probability, statistics and linear algebra is assumed. Open to Graduate students only. 1 credit.<p>
+  <header class="hero">
+    <div class="wrap">
+      <a href="teaching/">Teaching</a>
+      <p class="course-meta">CICS 580 · UMass Amherst · Fall 2021</p>
+      <h1>Introduction to Numerical Computing with Python</h1>
+      <p class="summary">A one-credit graduate course taught by Justin Payan. Learn Python, numerical linear algebra, data visualization, and machine learning through hands-on assignments and a project. No programming experience is required. Familiarity with undergraduate probability, statistics, and linear algebra is assumed.</p>
+      <nav aria-label="Course materials">
+        <a class="syllabus" href="CICS580Material/CICS_580_F21_Payan_Syllabus.pdf">Syllabus (PDF)</a>
+        <a href="#sessions">Lectures and demos</a>
+        <a href="#assignments">Assignments</a>
+      </nav>
+    </div>
+  </header>
 
-<p>Note that this course was originally designed for students interested in pursuing the graduate certificate in Statistical and Computational Data Science (https://www.cics.umass.edu/degree-program/certificate-statistical-and-computational-data-science). It is also intended for students with a statistical or math background but little to no programming experience who wish to establish a foundation in numerical linear algebra and scientific computing using Python.<p>
+  <main class="wrap">
+    <section id="sessions">
+      <h2>Lectures and demos</h2>
+      <section class="unit">
+        <h3>Python and NumPy</h3>
+        <div class="sessions">
+          <article class="session" id="session-1">
+            <h4>1. Python fundamentals</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=_66c41t5xPY">Lecture 1 recording</a>
+                <a href="CICS580Material/lecture_f21.pdf" aria-label="Lecture 1 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Set up and run Python, then get to know its built-in data types and collections.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=BASbqwmguqg">Demo 1 recording</a>
+              <p>Run scripts in Spyder and at the command line, and work with strings, lists, dictionaries, and sets.</p>
+            </div>
+          </article>
+          <article class="session" id="session-2">
+            <h4>2. Control flow and functions</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=9wCRw9UEjN0">Lecture 2 recording</a>
+                <a href="CICS580Material/lecture2_fall_2021.pdf" aria-label="Lecture 2 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Use conditionals, loops, and functions, and handle console and file input and output.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=UY8HzeNDLHk">Demo 2 recording</a>
+              <p>Work through if statements, for and while loops, functions, and basic file I/O.</p>
+            </div>
+          </article>
+          <article class="session" id="session-3">
+            <h4>3. Classes and NumPy arrays</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=JCQt7mF6NkM">Lecture 3 recording</a>
+                <a href="CICS580Material/lecture3_fall_2021.pdf" aria-label="Lecture 3 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Learn the basics of object-oriented Python and create NumPy arrays for element-wise operations.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=DUp30mHY3dk">Demo 3 recording</a>
+              <p>Walk through a class example and start working with NumPy arrays.</p>
+            </div>
+          </article>
+          <article class="session" id="session-4">
+            <h4>4. NumPy array operations</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=kCMwWosQOM8">Lecture 4 recording</a>
+                <a href="CICS580Material/lecture4_fall_2021.pdf" aria-label="Lecture 4 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Index, slice, broadcast, reduce, and stack arrays, and read and write array data.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=ySvhbK5Z_tU">Demo 4 recording</a>
+              <p>Reshape, index, and slice arrays, and practice summing across axes.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="unit">
+        <h3>Numerical computing and visualization</h3>
+        <div class="sessions">
+          <article class="session" id="session-5">
+            <h4>5. Data loading and computational complexity</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=oc76fyi-D4s">Lecture 5 recording</a>
+                <a href="CICS580Material/lecture5_fall_2021.pdf" aria-label="Lecture 5 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Load data with NumPy and pandas, and use Big O notation to analyze linear algebra routines.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=uE_D3UbKxr8">Demo 5 recording</a>
+              <p>Practice broadcasting, stacking, array copies and views, and compare NumPy matrix multiplication with nested loops.</p>
+            </div>
+          </article>
+          <article class="session" id="session-6">
+            <h4>6. Matrix inversion and least squares</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=AjruSSFMLtU">Lecture 6 recording</a>
+                <a href="CICS580Material/lecture6_fall_2021.pdf" aria-label="Lecture 6 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Invert a matrix with Gauss–Jordan elimination and see how it relates to least-squares regression.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=Css_UQ0b3jQ">Demo 6 recording</a>
+              <p>Time NumPy matrix inversion and walk through Gauss–Jordan pseudocode and the least-squares setup.</p>
+            </div>
+            <a href="CICS580Material/GaussJordanExample.pdf">Worked Gauss–Jordan example (PDF)</a>
+          </article>
+          <article class="session" id="session-7">
+            <h4>7. Probability and randomness</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=Zwect8HrvUI">Lecture 7 recording</a>
+                <a href="CICS580Material/lecture7_fall_2021.pdf" aria-label="Lecture 7 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Review probability distributions, estimate expectations with Monte Carlo, and learn the log-sum-exp trick.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=bWjy5vnVQpI">Demo 7 recording</a>
+              <p>Sample and plot probability distributions in NumPy and visualize the standard normal cumulative distribution function.</p>
+            </div>
+          </article>
+          <article class="session" id="session-8">
+            <h4>8. Data visualization</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=uEZrJoSqO40">Lecture 8 recording</a>
+                <a href="CICS580Material/lecture8_fall_2021.pdf" aria-label="Lecture 8 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Create and label plots with Matplotlib and Seaborn, including subplots, error bars, and histograms.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=G4QcQUAPLV8">Demo 8 recording</a>
+              <p>Draw scatter plots, lines, and pie charts, then customize colors, labels, and text.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="unit">
+        <h3>Machine learning and debugging</h3>
+        <div class="sessions">
+          <article class="session" id="session-9">
+            <h4>9. Introduction to machine learning and KNN</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=q4r54vEnlpw">Lecture 9 recording</a>
+                <a href="CICS580Material/Lecture9_fall2021.pdf" aria-label="Lecture 9 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Split data for training, validation, and testing, and use k-nearest neighbors for classification and regression.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=H3d5wkgrBpc">Demo 9 recording</a>
+              <p>Build a KNN classifier on the Iris dataset, select k on the validation set, and evaluate it on the test set.</p>
+            </div>
+          </article>
+          <article class="session" id="session-10">
+            <h4>10. Unsupervised learning and K-means</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=ilBhGv97j3g">Lecture 10 recording</a>
+                <a href="CICS580Material/lecture10_fall2021.pdf" aria-label="Lecture 10 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Learn how Lloyd’s algorithm fits K-means clusters and how to choose the number of clusters.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=wmf-t7YnP_E">Demo 10 recording</a>
+              <p>Walk through a K-means implementation and the starter code for Assignment 5.</p>
+            </div>
+          </article>
+          <article class="session" id="session-11">
+            <h4>11. Debugging and exceptions</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=Wl36e_odx-s">Lecture 11 recording</a>
+                <a href="CICS580Material/lecture11_fall2021.pdf" aria-label="Lecture 11 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Find bugs with Python’s debugger and learn to work with exceptions and stack traces.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=IsKiBPMhPbM">Demo 11 recording</a>
+              <p>Step through a debugging example with pdb and review code provided for Assignment 6.</p>
+            </div>
+          </article>
+          <article class="session" id="session-12">
+            <h4>12. Neural networks with PyTorch</h4>
+            <div class="session-resource">
+              <div class="links">
+                <a href="https://www.youtube.com/watch?v=OoeCb2JJaXA">Lecture 12 recording</a>
+                <a href="CICS580Material/lecture12_fall2021.pdf" aria-label="Lecture 12 slides (PDF)">Slides (PDF)</a>
+              </div>
+              <p>Define and train neural networks with PyTorch, from tensors and loss functions to gradient updates.</p>
+            </div>
+            <div class="session-resource">
+              <a href="https://www.youtube.com/watch?v=wjQtMZuS6Dg">Demo 12 recording</a>
+              <p>Generate text with a pretrained model and train a PyTorch image classifier.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section id="assignments">
+      <h2>Assignments</h2>
+      <ul class="assignments" role="list">
+        <li>
+          <a href="CICS580Material/assignment1.pdf">Assignment 1 (PDF)</a>
+          <p>Python fundamentals</p>
+        </li>
+        <li>
+          <a href="CICS580Material/assignment2.pdf">Assignment 2 (PDF)</a>
+          <p>Classes, NumPy data filtering, and data exploration</p>
+        </li>
+        <li>
+          <a href="CICS580Material/assignment3.pdf">Assignment 3 (PDF)</a>
+          <p>Gauss–Jordan elimination and ordinary least squares</p>
+        </li>
+        <li>
+          <a href="CICS580Material/assignment4.pdf">Assignment 4 (PDF)</a>
+          <p>Monte Carlo estimation and data visualization</p>
+        </li>
+        <li>
+          <a href="CICS580Material/assignment5.pdf">Assignment 5 (PDF)</a>
+          <p>K-nearest neighbors and K-means</p>
+        </li>
+        <li>
+          <a href="CICS580Material/assignment6.pdf">Assignment 6 (PDF)</a>
+          <p>Debugging, neural networks, and the final project</p>
+        </li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
-
